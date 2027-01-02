@@ -4,7 +4,7 @@ A Helm chart to deploy Simple KRR Dashboard
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | ialejandro | <hello@ialejandro.rocks> | <https://ialejandro.rocks> |
 
@@ -92,7 +92,7 @@ helm show values simple-krr-dashboard/simple-krr-dashboard
 | imagePullSecrets | list | `[]` | Docker registry secret names as an array |
 | ingress | object | `{"annotations":{},"className":"","enabled":false,"hosts":[{"host":"chart-example.local","paths":[{"path":"/","pathType":"ImplementationSpecific"}]}],"tls":[]}` | Ingress configuration to expose app </br> Ref: https://kubernetes.io/docs/concepts/services-networking/ingress/ |
 | initContainers | list | `[]` | Configure additional containers </br> Ref: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/ |
-| job | object | `{"affinity":{},"annotations":{"helm.sh/hook":"post-install,post-upgrade","helm.sh/hook-delete-policy":"before-hook-creation,hook-succeeded","helm.sh/hook-weight":"1"},"args":[],"backoffLimit":1,"backoffLimitPerIndex":1,"command":["/bin/bash","-c"],"completionMode":"Indexed","completions":1,"concurrencyPolicy":"Forbid","cronJobAnnotations":{},"dnsConfig":{},"dnsPolicy":"ClusterFirst","enabled":true,"env":{},"envFromConfigMap":{},"envFromFiles":[],"envFromSecrets":{},"failedJobsHistoryLimit":1,"image":{"pullPolicy":"IfNotPresent","repository":"robustadev/krr","tag":"v1.31.1"},"initialJob":true,"krrExtraArguments":"","kubectlInitContainer":{"image":{"pullPolicy":"IfNotPresent","repository":"alpine/kubectl","tag":"1.35.2"}},"labels":{},"maxFailedIndexes":1,"nodeSelector":{},"parallelism":1,"podAnnotations":{},"podLabels":{},"podSecurityContext":{},"resources":{},"restartPolicy":"Never","schedule":"0 0 * * *","securityContext":{},"successfulJobsHistoryLimit":1,"terminationGracePeriodSeconds":30,"tolerations":[],"volumeMounts":[],"volumes":[]}` | CronJob configuration (also used by initial Job if enabled) </br> Ref: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/ |
+| job | object | `{"affinity":{},"annotations":{"helm.sh/hook":"post-install,post-upgrade","helm.sh/hook-delete-policy":"before-hook-creation,hook-succeeded","helm.sh/hook-weight":"1"},"args":[],"backoffLimit":1,"backoffLimitPerIndex":1,"command":["/bin/bash","-c"],"completionMode":"Indexed","completions":1,"concurrencyPolicy":"Forbid","cronJobAnnotations":{},"dnsConfig":{},"dnsPolicy":"ClusterFirst","enabled":true,"env":{},"envFromConfigMap":{},"envFromFiles":[],"envFromSecrets":{},"failedJobsHistoryLimit":1,"image":{"pullPolicy":"IfNotPresent","repository":"robustadev/krr","tag":"v1.31.3"},"initialJob":true,"krrExtraArguments":"","kubectlInitContainer":{"image":{"pullPolicy":"IfNotPresent","repository":"alpine/kubectl","tag":"1.35.2"}},"labels":{},"maxFailedIndexes":1,"nodeSelector":{},"parallelism":1,"podAnnotations":{},"podLabels":{},"podSecurityContext":{},"resources":{},"restartPolicy":"Never","schedule":"0 0 * * *","securityContext":{},"successfulJobsHistoryLimit":1,"terminationGracePeriodSeconds":30,"tolerations":[],"volumeMounts":[],"volumes":[]}` | CronJob configuration (also used by initial Job if enabled) </br> Ref: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/ |
 | job.affinity | object | `{}` | Affinity for the job |
 | job.annotations | object | `{"helm.sh/hook":"post-install,post-upgrade","helm.sh/hook-delete-policy":"before-hook-creation,hook-succeeded","helm.sh/hook-weight":"1"}` | Annotations for the initial Job (Helm hook lifecycle only) |
 | job.args | list | `[]` | Arguments for the job container |
@@ -111,8 +111,9 @@ helm show values simple-krr-dashboard/simple-krr-dashboard
 | job.envFromFiles | list | `[]` | Variables from files managed by you |
 | job.envFromSecrets | object | `{}` | Variables from secrets |
 | job.failedJobsHistoryLimit | int | `1` | Number of failed jobs to keep |
-| job.image | object | `{"pullPolicy":"IfNotPresent","repository":"robustadev/krr","tag":"v1.31.1"}` | Image configuration for the job |
+| job.image | object | `{"pullPolicy":"IfNotPresent","repository":"robustadev/krr","tag":"v1.31.3"}` | Image configuration for the job |
 | job.initialJob | bool | `true` | Enable or disable the initial job |
+| job.krrExtraArguments | string | `""` | Extra arguments to pass to krr (eg. `--mem-min 32 --allow-hpa --history-duration 720`) |
 | job.kubectlInitContainer | object | `{"image":{"pullPolicy":"IfNotPresent","repository":"alpine/kubectl","tag":"1.35.2"}}` | Init container that provides kubectl to the job container via a shared volume. The KRR image (robustadev/krr) does not ship kubectl, so this init container is required for the default args to work. Use the image tag to pin a specific kubectl version for compatibility with your Kubernetes server version (ref: Dockerfile FROM alpine/kubectl). |
 | job.labels | object | `{}` | Labels for the job |
 | job.maxFailedIndexes | int | `1` | Maximum number of failed indexes |
